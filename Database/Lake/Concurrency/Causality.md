@@ -12,7 +12,7 @@ aliases:
 On the other hand, **A** ***happens before*** **B**.
 
 > **Example:**
-> Question msg [[Causality|Happens-before]] response msg.
+> Question messages [[Causality|Happens-before]] response message.
 
 If **operations *are dependent*** on each other (no [[Concurrent operations|Concurrency]]), 
 then **latter overwrite** former.
