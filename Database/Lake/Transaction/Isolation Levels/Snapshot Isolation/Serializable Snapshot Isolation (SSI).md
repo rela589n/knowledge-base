@@ -6,7 +6,10 @@ SSI has small performance penalty compared to [[Snapshot Isolation]]
 
 [[Optimistic concurrency control]]
 
-**Serializable Snapshot Isolation (SSI)** - [[Optimistic concurrency control]] method, **based on snapshot isolation level**, which **adds** logic of **serialization anomalies detection** at the transaction commit time, and if there are any, **aborts some transactions**.
+**Serializable Snapshot Isolation (SSI)** - [[Optimistic concurrency control]] method, **based on snapshot isolation level**,
+which **adds** logic of **serialization anomalies detection**
+at the transaction commit time,
+and if there are any, **aborts some transactions**.
 
 #### Decisions based on outdated premise
 
@@ -32,8 +35,9 @@ When transaction **writes the data**, it looks at the indexes to **check which t
 
 #### Performance of Serializable Snapshot Isolation
 
-As with **Snapshot Isolation**, readers don't block writers and writers don't block readers, therefore **queries latency is predictable**.
+As with [[Snapshot Isolation]], readers don't block writers and writers don't block readers, therefore **query latency is predictable**.
 
-The overall **performance** of SSI highly **depends on rate of aborts**. It in turn, **depends** on internal implementation of **transactions activity bookkeeping**. The more **precise** it is, the **less chance of** unnecessary **abort** is, but it **adds its own overhead**. 
+The **performance** of SSI depends on **rate of aborts**.
+It in turn, **depends** on internal implementation of **transactions activity bookkeeping**. The more **precise** it is, the **lesser is the chance of** unnecessary **abort** is, but it **adds its own overhead**. 
 
 As a rule of thumb, **SSI transactions should not be long-running**, because in case of abort it would take some time to retry. SSI is less sensitive to slow transactions compared to 2PL or serial execution.
