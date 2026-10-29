@@ -2,13 +2,14 @@
 aliases:
   - Transaction-id-based Synchronization
 ---
-> **TLDR**: a fix for [[UpdatedAt-based Synchronization]].
-> The Cursor position is the id of the transaction that last wrote the row, not a clock value.
-> The upper bound is the oldest transaction still in flight, not `now() - interval`.
+> **TLDR**: fixes [[UpdatedAt-based Synchronization]] problems.
 >
-> - No commit [[Concurrency|racing]] with an in-flight Sync
+> Cursor position: txid of last writer, last rec id.
+> Select is bounded by: oldest running transaction.
+> 
+> No guessed safety window:
+> - No commit [[Concurrency|racing]] with in-flight Sync
 > - No [[Clock Drift]]
-> - No guessed safety window
 
 The problem solved: `updated_at` is set when the write starts, but the row becomes visible only when the transaction commits.
 
