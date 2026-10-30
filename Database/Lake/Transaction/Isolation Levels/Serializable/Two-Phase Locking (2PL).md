@@ -1,6 +1,6 @@
-**Two-phase locking** (**2PL**) - approach to provide [[Serializable|Serializability]], which **protects from all kinds of race conditions** including lost updates and write skew. It no longer follow **reads never block writes** and **writes never block reads**. 
+**Two-phase locking** (**2PL**) - approach to provide [[Serializable|Serializability]], which **protects from all kinds of race conditions** ([[Lost Update|Lost Updates]] and [[Write Skew|Write Skews]]), breaking the [[Reads never block writes, Writes never block reads]] rule.
 
-Instead reads block writes and vice versa:
+Instead, reads block writes and vice versa:
 - if [[Transaction]] **A has read object**, and transaction **B wants to write it**, B will have to **wait for A to finish** (no unexpected changes to read objects);
 - if [[Transaction]] **A has wrote object**, and transaction **B wants to read it**, B will have to wait **for A to finish** (reading old versions of object is not acceptable).
 
@@ -8,14 +8,13 @@ Instead reads block writes and vice versa:
 
 Used by [[MySQL]], [[SQL Server]], [[DB2]]
 
-**Shared lock** - does not prevent other transactions from taking this lock on the same rows, but does **prevent taking exclusive lock**.
-**Exclusive lock** - **prevents any other transaction from locking** with either Shared or Exclusive lock on the same rows.
+**Shared lock** - does not prevent other transactions from taking this lock on the same rows, but does **prevent taking [[Exclusive Lock]]**.
 
-Locks are used following way:
-- when transaction **reads something**, it acquires **shared lock** on these rows;
-- when transaction **writes something**, it acquires **exclusive lock** on these rows;
-- if transaction **first reads then writes**, then **shared lock is promoted to exclusive lock** on the modified rows;
-- locks are hold until the end of transaction.
+Locks are held (until the end of [[Transaction]]):
+- **[[Transaction]] reads** something - it acquires a **[[SELECT FOR SHARE vs FOR UPDATE|Shared Lock]]** on these rows;
+- **[[Transaction]] writes** something - it acquires **[[Exclusive Lock]]** on these rows;
+- if transaction **first reads, then writes**,
+  then **[[SELECT FOR SHARE vs FOR UPDATE|Shared Lock]] is promoted to [[Exclusive Lock]]** on these rows.
 
 **Two-phase locking** means:
 - **during transaction** execution, **locks are acquired** (first phase);
@@ -25,10 +24,14 @@ In some situations **deadlock** may arise, then **one transaction is aborted** (
 
 #### Performance of 2PL
 
-**Concurrency is reduced**. One single small transaction **may wait for a dozen transactions** to complete. It takes only one single large transaction to grind system to halt.
-Because of it, **latency is unstable**. At high percentiles 2PL DBs are very slow.
+**Concurrency is reduced**:
+One single small transaction may **wait for a dozen transactions** to complete. It takes only one single large transaction to grind system to halt.
+Because of it, **latency is unstable**.
+At high percentiles 2PL DBs are very slow.
+
 **Locks** itself **introduce overhead**.
-**Deadlocks** in 2PL are quite frequent. This brings an **overhead of retrial**.
+**Deadlocks** in 2PL are quite frequent.
+This brings an **overhead of retrial**.
 
 #### Predicate locks
 
