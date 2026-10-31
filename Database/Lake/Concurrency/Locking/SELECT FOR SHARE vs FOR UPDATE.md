@@ -1,6 +1,6 @@
 ---
 aliases:
-  - Shared Lock
+  - LLSS
 ---
 [[Explicit locking|SELECT FOR UPDATE]] prevents other [[Transaction|Transactions]] from doing [[Explicit locking|SELECT FOR UPDATE]], `UPDATE`, `DELETE`.
 

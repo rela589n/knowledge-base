@@ -1,26 +1,28 @@
-**Two-phase locking** (**2PL**) - approach to provide [[Serializable|Serializability]], which **protects from all kinds of race conditions** ([[Lost Update|Lost Updates]] and [[Write Skew|Write Skews]]), breaking the [[Reads never block writes, Writes never block reads]] rule.
-
-Instead, reads block writes and vice versa:
-- if [[Transaction]] **A has read object**, and transaction **B wants to write it**, B will have to **wait for A to finish** (no unexpected changes to read objects);
-- if [[Transaction]] **A has wrote object**, and transaction **B wants to read it**, B will have to wait **for A to finish** (reading old versions of object is not acceptable).
-
-#### Implementation of 2PL
+**Two-phase locking** (**2PL**) -  provide [[Serializable|Serializability]] approach, which **protects from all kinds of race conditions** ([[Lost Update|Lost Updates]] and [[Write Skew|Write Skews]]), but breaks the [[Reads never block writes, Writes never block reads]] rule.
 
 Used by [[MySQL]], [[SQL Server]], [[DB2]]
 
-**Shared lock** - does not prevent other transactions from taking this lock on the same rows, but does **prevent taking [[Exclusive Lock]]**.
+#### Implementation
 
-Locks are held (until the end of [[Transaction]]):
-- **[[Transaction]] reads** something - it acquires a **[[SELECT FOR SHARE vs FOR UPDATE|Shared Lock]]** on these rows;
-- **[[Transaction]] writes** something - it acquires **[[Exclusive Lock]]** on these rows;
+Locks are held (until end of [[Transaction]]):
+- **[[Transaction]]** that **reads** a record acquires a **[[Shared Lock]]**;
+- **[[Transaction]]** that **writes** a record acquires an **[[Exclusive Lock]]**;
 - if transaction **first reads, then writes**,
-  then **[[SELECT FOR SHARE vs FOR UPDATE|Shared Lock]] is promoted to [[Exclusive Lock]]** on these rows.
+  **[[Shared Lock]] is promoted to an [[Exclusive Lock]]** on these records.
+
+In  other words:
+- If **[[Transaction]] A has read** the record,
+  **[[Transaction]] B's write will wait** until A completes
+  (no unexpected changes for A's read records);
+- If **[[Transaction]] A has written** the record, 
+  **[[Transaction]] B's read will wait** until A completes
+  (reading old versions of object is not acceptable).
+
+In some situations **deadlock** may arise, then **one transaction is aborted** (it should be retried by the application), while **other continues** execution.
 
 **Two-phase locking** means:
 - **during transaction** execution, **locks are acquired** (first phase);
 - at the **end of transaction** all **locks are released** (second phase).
-
-In some situations **deadlock** may arise, then **one transaction is aborted** (it should be retried by the application), while **other continues** execution.
 
 #### Performance of 2PL
 

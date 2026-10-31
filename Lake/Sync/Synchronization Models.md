@@ -1,5 +1,6 @@
-- [[UpdatedAt-based Synchronization]] 
+- [[UpdatedAt-based Synchronization]]  (rejected)
+- [[Transaction-ID-based Synchronization]] (rejected)
 - [[Sequence-based synchronization]]
-- [[Transaction-ID-based Synchronization]]
+
 
 
