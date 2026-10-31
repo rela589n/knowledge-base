@@ -16,7 +16,7 @@ Working approach:
 public const SIZE = 2 ** 32;    
 public const HALF_SIZE = 2 ** 31;
 
-public function greaterThan(int $number): bool
+public function greaterThanOrEqualTo(int $number): bool
 {
     return ($this->number - $number + self::SIZE) % self::SIZE < self::HALF_SIZE;
 }

@@ -2,7 +2,7 @@
 aliases:
   - Transaction-id-based Synchronization
 ---
-> **TLDR**: fixes [[UpdatedAt-based Synchronization]] problems.
+> **Fixes** [[UpdatedAt-based Synchronization]] problems.
 >
 > Cursor position: txid of last writer, last rec id.
 > Select is bounded by: oldest running transaction.
@@ -10,6 +10,9 @@ aliases:
 > No guessed safety window:
 > - No commit [[Concurrency|racing]] with in-flight Sync
 > - No [[Clock Drift]]
+>
+> **Poses**: a DB-internals-dependency problem:
+> what happens when you restore from a dump?
 
 The problem solved: `updated_at` is set when the write starts, but the row becomes visible only when the transaction commits.
 
