@@ -32,5 +32,6 @@ Process the added rules, removing them by one:
 
 1. Remove one rule from the added `withSkip()` array;
 2. Run `composer ci:rector-fix` (and `composer ci:ecs-fix`);
-3. Review the code, changed by the rector.
-4. Commit, specifying the processed rule class base name.
+3. Run `composer ci:static` to make sure that nothing is broken;
+4. Review the code, changed by the rector.
+5. Commit, specifying the processed rule class base name.
