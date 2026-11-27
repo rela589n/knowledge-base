@@ -18,7 +18,7 @@ Thus, it your collection would not have `add(T)` method.
 As you have an [[Template Invariance|Invariant template]], you can still accept a generic collection as a [[Template Covariance|Covariant one]] to run some read-code (doesn't modify the collection), it's possible to have **[[Runtime Variance]]**.
 
 > **Assignment** is covariant:
-> `fn(Fruit $f) => $f->weight;` can accept `Orange`.
+> `fn(Fruit $f) => $f->weight;` accepts `Orange`.
 > `Fruit $f = new Orange();` is allowed.
 
 
