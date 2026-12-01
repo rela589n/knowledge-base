@@ -1,4 +1,4 @@
-Abstract -Concrete Architecture:
+Abstract-Concrete Architecture:
 - Abstractions are on the top;
 - Concretions are on the bottom.
 
