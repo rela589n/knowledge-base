@@ -1,15 +1,17 @@
-Abstract-Concrete Architecture:
-- Abstractions are on the top;
-- Concretions are on the bottom.
+Abstract-Concrete Architecture
 
 Priorities:
 - Abstractions are the most important;
 - Concretions are the least important.
 
+Placement:
+- Abstractions are on the top;
+- Concretions are on the bottom.
+
 Dependencies:
-- Abstractions only depend on higher-level Abstractions, never on Concretions;
-- Concretions depend only on higher-level Abstractions or higher-Abstraction-level Concretions they build on.
-- Concretions may depend on lower-level Concretions if such dependency is inherent to the Domain Model.
+- Abstractions never depend on Concretions. Abstractions only depend on higher-level Abstractions, not on anything lower-level;
+- Concretions depend only on higher-level Concretions they build on, not on lower-level Concretions.
+- Abstractions/Concretions may depend on lower-level Abstractions/Concretions if the dependency is driven by the Domain Model.
 
 Pros:
 - when you find an entity, you see the available features right off when you locate it in the files view.
