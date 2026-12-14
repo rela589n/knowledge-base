@@ -1,1 +1,1 @@
-The description of the commit message should only be caveman-juice.
+The description of the commit message should only include a caveman-juice.

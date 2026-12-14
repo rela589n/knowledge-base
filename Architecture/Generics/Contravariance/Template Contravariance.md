@@ -5,7 +5,12 @@ aliases:
 ---
 **Contravariance** allows **more generic** type be *passed* ***into*** a **specific** one (a descending variance).
 
-`@template-contravariant` allows to pass `Juicer<Fruit>` into a `Juicer<Orange>` (<b><u>counter-inheritance</u></b> direction).
+`@template-contravariant` allows to pass `Formatter<Throwable>` into a `Formatter<RuntimeException>` (<b><u>counter-inheritance</u></b> direction).
+
+```txt
+Formatter<contravariant T> is Formatter<T>:  
+Formatter<Throwable> is Formatter<RuntimeException>
+```
 
 > Use when type can accept <b><u>more generic input</u></b>.
 
