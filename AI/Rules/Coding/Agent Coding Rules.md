@@ -8,7 +8,7 @@ Every implemented rule must be **expressed** only **once** through the entire co
 
 ## No unnecessary code
 
-Every introduced piece of code must be **a bare required minimum**.
+Every introduced piece of production/test code must be **a bare required minimum** to achieve the goal.
 
 ## Comments
 
