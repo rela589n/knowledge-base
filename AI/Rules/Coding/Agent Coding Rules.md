@@ -8,7 +8,7 @@ Every implemented rule must be **expressed** only **once** through the entire co
 
 ## No unnecessary code
 
-Every introduced piece of production/test code must be **a bare required minimum** to achieve the goal.
+Every introduced piece of production/test code must be **a bare-required minimum** to achieve the goal.
 
 ## Comments
 
@@ -19,3 +19,7 @@ Doc-comments must be justifiable against the question: does it **clarify** the i
 ### Specific
 
 Never put comment on a class/method that would better fit **on a specific line** of the code.
+
+### Concise
+
+Comments that are kept should be a /caveman - crisp explanation of the intent.
